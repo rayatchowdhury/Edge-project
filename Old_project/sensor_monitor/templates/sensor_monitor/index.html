@@ -1,0 +1,72 @@
+{% extends 'sensor_monitor/base.html' %}
+
+{% block content %}
+<h1>🌡️ Sensor Monitoring System</h1>
+<p style="text-align: center; color: #666; margin-bottom: 30px;">
+    Analyze temperature sensor data using rolling averages and anomaly detection
+</p>
+
+<form method="post" action="{% url 'sensor_monitor:analyze' %}">
+    {% csrf_token %}
+    
+    <div class="parameters">
+        <div class="form-group">
+            <label for="window_size">Window Size:</label>
+            <input type="number" id="window_size" name="window_size" value="3" min="1" max="10" required>
+            <div class="help-text">Number of readings to average (1-10)</div>
+        </div>
+        
+        <div class="form-group">
+            <label for="threshold">Anomaly Threshold:</label>
+            <input type="number" id="threshold" name="threshold" value="70.0" step="0.1" min="0" required>
+            <div class="help-text">Temperature threshold for anomaly detection</div>
+        </div>
+    </div>
+    
+    <h3>Sensor Data Input</h3>
+    <p style="color: #666; margin-bottom: 20px;">
+        Enter comma-separated temperature readings for each sensor, or leave blank to use sample data.
+    </p>
+    
+    <div class="sensor-inputs">
+        <div class="form-group">
+            <label for="sensor_alpha_data">Sensor Alpha Readings:</label>
+            <textarea id="sensor_alpha_data" name="sensor_alpha_data" placeholder="Example: 65,68,66,70,72,69,75,80"></textarea>
+            <div class="help-text">Comma-separated integer values</div>
+        </div>
+        
+        <div class="form-group">
+            <label for="sensor_beta_data">Sensor Beta Readings:</label>
+            <textarea id="sensor_beta_data" name="sensor_beta_data" placeholder="Example: 60,62,61,64,63,65,67,69"></textarea>
+            <div class="help-text">Comma-separated integer values</div>
+        </div>
+        
+        <div class="form-group">
+            <label for="sensor_gamma_data">Sensor Gamma Readings:</label>
+            <textarea id="sensor_gamma_data" name="sensor_gamma_data" placeholder="Example: 72,75,80,85,82,78,88,92"></textarea>
+            <div class="help-text">Comma-separated integer values</div>
+        </div>
+    </div>
+    
+    <div class="form-group">
+        <div class="checkbox-group">
+            <input type="checkbox" id="simulate_new" name="simulate_new" value="true">
+            <label for="simulate_new">Simulate 5 additional random readings for each sensor</label>
+        </div>
+    </div>
+    
+    <div style="text-align: center; margin-top: 30px;">
+        <button type="submit" class="btn">🔍 Analyze Sensors</button>
+    </div>
+</form>
+
+<div style="margin-top: 40px; padding: 20px; background-color: #f8f9fa; border-radius: 5px;">
+    <h4>How it works:</h4>
+    <ul>
+        <li><strong>Rolling Average:</strong> Calculates the average temperature over a sliding window of readings</li>
+        <li><strong>Anomaly Detection:</strong> Identifies when rolling averages exceed the threshold</li>
+        <li><strong>Window Size:</strong> Controls how many consecutive readings to average</li>
+        <li><strong>Threshold:</strong> Temperature limit above which readings are considered anomalous</li>
+    </ul>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'sensor_monitor/base.html' %}
+
+{% block content %}
+    <h1>Add New Student</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label for="csv_input">Enter Student Data (CSV format: id,name,score1,score2,...):</label><br>
+        <input type="text" id="csv_input" name="csv_input" size="50" placeholder="e.g., 101,John Doe,85,92,78"><br><br>
+        <input type="submit" value="Add Student">
+    </form>
+    <p><a href="{% url 'student_list' %}">Back to Student List</a></p>
+{% endblock %}

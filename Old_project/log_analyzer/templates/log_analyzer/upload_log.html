@@ -1,0 +1,10 @@
+{% extends 'sensor_monitor/base.html' %}
+
+{% block content %}
+    <h1>Upload Log File for Analysis</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Analyze Log</button>
+    </form>
+{% endblock %}

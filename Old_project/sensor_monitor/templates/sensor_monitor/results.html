@@ -1,0 +1,199 @@
+{% extends 'sensor_monitor/base.html' %}
+
+{% block content %}
+<h1>📊 Sensor Analysis Results</h1>
+
+<div style="text-align: center; margin-bottom: 30px;">
+    <strong>Analysis Parameters:</strong> 
+    Window Size: {{ window_size }} | 
+    Threshold: {{ threshold }}°C
+    {% if simulated %}
+    <br><span style="color: #28a745;">✅ Included 5 additional simulated readings</span>
+    {% endif %}
+</div>
+
+<style>
+    .sensor-card {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 20px;
+        background-color: #fafafa;
+    }
+    .sensor-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+    .sensor-name {
+        font-size: 18px;
+        font-weight: bold;
+        color: #333;
+    }
+    .anomaly-badge {
+        background-color: #dc3545;
+        color: white;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+    }
+    .no-anomaly-badge {
+        background-color: #28a745;
+        color: white;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+    }
+    .data-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 15px;
+        margin-bottom: 15px;
+    }
+    .data-section {
+        background-color: white;
+        padding: 15px;
+        border-radius: 5px;
+        border: 1px solid #eee;
+    }
+    .data-section h4 {
+        margin-top: 0;
+        color: #555;
+        font-size: 14px;
+    }
+    .readings-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+    .reading {
+        background-color: #e9ecef;
+        padding: 3px 6px;
+        border-radius: 3px;
+        font-size: 12px;
+        font-family: monospace;
+    }
+    .average {
+        background-color: #cce5ff;
+        padding: 3px 6px;
+        border-radius: 3px;
+        font-size: 12px;
+        font-family: monospace;
+    }
+    .anomaly {
+        background-color: #ffcccc;
+        padding: 3px 6px;
+        border-radius: 3px;
+        font-size: 12px;
+        font-family: monospace;
+        color: #721c24;
+    }
+    .summary-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+    .stat-card {
+        background-color: #f8f9fa;
+        padding: 15px;
+        border-radius: 5px;
+        text-align: center;
+        border: 1px solid #dee2e6;
+    }
+    .stat-value {
+        font-size: 24px;
+        font-weight: bold;
+        color: #333;
+    }
+    .stat-label {
+        font-size: 12px;
+        color: #666;
+        margin-top: 5px;
+    }
+</style>
+
+<!-- Summary Statistics -->
+<div class="summary-stats">
+    <div class="stat-card">
+        <div class="stat-value">{{ results|length }}</div>
+        <div class="stat-label">Total Sensors</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">
+            {% for sensor, data in results.items %}
+                {% if data.anomaly_count > 0 %}1{% else %}0{% endif %}
+            {% endfor %}
+        </div>
+        <div class="stat-label">Sensors with Anomalies</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">
+            {% for sensor, data in results.items %}
+                {{ data.anomaly_count }}
+            {% endfor %}
+        </div>
+        <div class="stat-label">Total Anomalies</div>
+    </div>
+</div>
+
+<!-- Sensor Details -->
+{% for sensor_name, data in results.items %}
+<div class="sensor-card">
+    <div class="sensor-header">
+        <span class="sensor-name">{{ sensor_name }}</span>
+        {% if data.anomaly_count > 0 %}
+            <span class="anomaly-badge">{{ data.anomaly_count }} Anomal{{ data.anomaly_count|pluralize:"y,ies" }}</span>
+        {% else %}
+            <span class="no-anomaly-badge">No Anomalies</span>
+        {% endif %}
+    </div>
+    
+    <div class="data-row">
+        <div class="data-section">
+            <h4>📏 Raw Readings ({{ data.readings|length }} total)</h4>
+            <div class="readings-list">
+                {% for reading in data.readings %}
+                    <span class="reading">{{ reading }}°C</span>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div class="data-section">
+            <h4>📈 Rolling Averages ({{ data.averages|length }} total)</h4>
+            <div class="readings-list">
+                {% for avg in data.averages %}
+                    <span class="average">{{ avg }}°C</span>
+                {% endfor %}
+            </div>
+        </div>
+        
+        {% if data.anomalies %}
+        <div class="data-section">
+            <h4>🚨 Anomaly Indices</h4>
+            <div class="readings-list">
+                {% for anomaly in data.anomalies %}
+                    <span class="anomaly">Index {{ anomaly }}</span>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endfor %}
+
+<div style="text-align: center; margin-top: 30px;">
+    <a href="{% url 'sensor_monitor:index' %}" class="btn">🔄 New Analysis</a>
+</div>
+
+<div style="margin-top: 30px; padding: 20px; background-color: #f8f9fa; border-radius: 5px;">
+    <h4>Understanding the Results:</h4>
+    <ul>
+        <li><strong>Raw Readings:</strong> The original temperature measurements from each sensor</li>
+        <li><strong>Rolling Averages:</strong> Smoothed values calculated over sliding windows of {{ window_size }} readings</li>
+        <li><strong>Anomaly Indices:</strong> Positions where rolling averages exceeded {{ threshold }}°C threshold</li>
+        <li><strong>Index Numbering:</strong> Starts from 0 for the first rolling average window</li>
+    </ul>
+</div>
+{% endblock %}

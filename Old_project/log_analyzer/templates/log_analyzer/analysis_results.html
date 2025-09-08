@@ -1,0 +1,48 @@
+{% extends 'sensor_monitor/base.html' %}
+
+{% block content %}
+    <h1>Log Analysis Results</h1>
+
+    {% if error_message %}
+        <p style="color: red;">{{ error_message }}</p>
+    {% else %}
+        <h2>Log Level Counts</h2>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Log Level</th>
+                    <th>Count</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for level, count in log_counts %}
+                <tr>
+                    <td>{{ level }}</td>
+                    <td>{{ count }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h2>Unique Error Types</h2>
+        {% if unique_errors %}
+            <ul>
+                {% for error in unique_errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No unique error types found.</p>
+        {% endif %}
+
+        <h2>Log Time Range</h2>
+        {% if earliest_time and latest_time %}
+            <p>Earliest Log Time: {{ earliest_time }}</p>
+            <p>Latest Log Time: {{ latest_time }}</p>
+        {% else %}
+            <p>Could not determine log time range.</p>
+        {% endif %}
+    {% endif %}
+
+    <p><a href="{% url 'analyze_log_file' %}">Analyze another log file</a></p>
+{% endblock %}

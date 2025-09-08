@@ -1,0 +1,78 @@
+{% extends 'sensor_monitor/base.html' %}
+
+{% block content %}
+    <div class="container">
+        <h1>Bookstore Order Form</h1>
+
+        <h2>Available Books</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ISBN</th>
+                    <th>Title</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for isbn, book_info in book_catalog.items %}
+                <tr>
+                    <td>{{ isbn }}</td>
+                    <td>{{ book_info.title }}</td>
+                    <td>${{ book_info.price|floatformat:2 }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <form action="{% url 'bookstore:submit_order' %}" method="post">
+            {% csrf_token %}
+            <div id="books-container">
+                <div class="book-entry" data-id="1">
+                    <label for="isbn_1">ISBN:</label>
+                    <input type="text" id="isbn_1" name="isbn_1" placeholder="e.g., 9780321765723" required>
+                    <label for="quantity_1">Quantity:</label>
+                    <input type="number" id="quantity_1" name="quantity_1" min="1" value="1" required>
+                    <button type="button" class="remove-btn" data-id="1">Remove</button>
+                </div>
+            </div>
+            <button type="button" id="add-book">Add Another Book</button>
+            <button type="submit">Submit Order</button>
+        </form>
+    </div>
+
+    <script>
+        let bookCount = 1;
+
+        document.getElementById('add-book').addEventListener('click', function() {
+            bookCount++;
+            const container = document.getElementById('books-container');
+            const newBookEntry = document.createElement('div');
+            newBookEntry.classList.add('book-entry');
+            newBookEntry.setAttribute('data-id', bookCount);
+            newBookEntry.innerHTML = `
+                <label for="isbn_${bookCount}">ISBN:</label>
+                <input type="text" id="isbn_${bookCount}" name="isbn_${bookCount}" placeholder="e.g., 9780321765723" required>
+                <label for="quantity_${bookCount}">Quantity:</label>
+                <input type="number" id="quantity_${bookCount}" name="quantity_${bookCount}" min="1" value="1" required>
+                <button type="button" class="remove-btn" data-id="${bookCount}">Remove</button>
+            `;
+            container.appendChild(newBookEntry);
+            attachRemoveListeners();
+        });
+
+        function attachRemoveListeners() {
+            document.querySelectorAll('.remove-btn').forEach(button => {
+                button.onclick = function() {
+                    const idToRemove = this.getAttribute('data-id');
+                    const elementToRemove = document.querySelector(`.book-entry[data-id="${idToRemove}"]`);
+                    if (elementToRemove) {
+                        elementToRemove.remove();
+                    }
+                };
+            });
+        }
+
+        // Attach listeners for initial elements
+        attachRemoveListeners();
+    </script>
+{% endblock %}

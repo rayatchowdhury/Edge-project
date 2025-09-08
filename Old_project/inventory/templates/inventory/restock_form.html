@@ -1,0 +1,14 @@
+{% extends 'sensor_monitor/base.html' %}
+
+{% block content %}
+    <h1>Restock Item</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label for="sku">SKU:</label><br>
+        <input type="text" id="sku" name="sku"><br><br>
+        <label for="amount">Amount:</label><br>
+        <input type="number" id="amount" name="amount" value="1"><br><br>
+        <input type="submit" value="Restock">
+    </form>
+    <p><a href="{% url 'inventory_list' %}">Back to Inventory List</a></p>
+{% endblock %}

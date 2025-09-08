@@ -1,0 +1,41 @@
+{% extends 'sensor_monitor/base.html' %}
+
+{% block content %}
+    <h1>Events at Specific Hour</h1>
+    <form method="get">
+        <label for="hour">Enter Hour (0-23):</label><br>
+        <input type="number" id="hour" name="hour" min="0" max="23" required><br><br>
+        <input type="submit" value="Show Events">
+    </form>
+
+    {% if error_message %}
+        <p style="color: red;">{{ error_message }}</p>
+    {% endif %}
+
+    {% if hour %}
+        <h2>Events at {{ hour }}:00</h2>
+        {% if events %}
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Start Time</th>
+                        <th>End Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for event in events %}
+                    <tr>
+                        <td>{{ event.title }}</td>
+                        <td>{{ event.start_time|time:"H:i" }}</td>
+                        <td>{{ event.end_time|time:"H:i" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No events found at {{ hour }}:00.</p>
+        {% endif %}
+    {% endif %}
+    <p><a href="{% url 'event_list' %}">Back to Event List</a></p>
+{% endblock %}

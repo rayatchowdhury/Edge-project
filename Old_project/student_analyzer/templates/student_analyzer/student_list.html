@@ -1,0 +1,26 @@
+{% extends 'sensor_monitor/base.html' %}
+
+{% block content %}
+    <h1>Student Grade Report</h1>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Average Score</th>
+                <th>Grade</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in report %}
+            <tr>
+                <td>{{ student.id }}</td>
+                <td>{{ student.name }}</td>
+                <td>{{ student.average|floatformat:2 }}</td>
+                <td>{{ student.grade }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p><a href="{% url 'add_student' %}">Add New Student</a></p>
+{% endblock %}

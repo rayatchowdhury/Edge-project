@@ -1,0 +1,138 @@
+Enhancing Digital Government and Economy (EDGE) Project
+Department of Computer Science and Engineering (CSE)
+Mawlana Bhashani Science and Technology University (MBSTU)
+
+Mid Term Examination - 2025
+Track: Intermediate (Python (Django))
+Time: 2 Hours | Batch: B1 | Total marks: 20
+
+Section [A]
+[Basic Python] Solve the problem based on basic Python
+
+Problem 01: An online bookstore
+An online bookstore needs a Python script to process customer orders in real time. Each order consists of one or more book ISBNs and quantities. The script must:
+
+a. Validate that each ISBN is a 13-character numeric string.
+
+b. Look up unit prices from a catalog (ISBN -> price).
+
+c. Calculate line totals (quantity × unit price).
+
+d. Apply a 10% discount on any line where quantity > 3.
+
+e. Compute the overall order total.
+
+f. Generate and print a formatted receipt.
+
+You will use variables, data types, casting, string operations, Booleans, operators, lists, dictionaries, loops, and functions to solve this.
+
+Problem 02: Inventory Management System [SKU (Stock Keeping Unit)]
+A small retailer needs to track stock levels of products and generate restock alerts.
+
+a. Define a catalog as a list of dictionaries, each with keys sku (string), name (string), and qty (int).
+
+b. Write a function check_stock(catalog, threshold) that returns a list of SKUs whose qty is below the threshold.
+
+c. Implement restock_item(catalog, sku, amount) to increment the given product's qty, with input validation (SKU exists, amount > 0).
+
+d. In main(), cast user-entered SKU and amount strings to proper types, call restock, then print updated catalog.
+
+e. Use a for loop to display each product in formatted columns and an if-else to flag out-of-stock items.
+
+Problem 03: Student Grade Analyzer
+A university department wants to process student scores for multiple assignments and export summary statistics.
+
+Lab Tasks:
+
+a. Represent each student as a tuple (id, name, scores_list) where scores_list is a list of floats.
+
+b. Write a function: compute_average(scores_list) that returns the arithmetic mean.
+
+c. Build generate_report(students) to produce a list of dicts: { "id":..., "name":..., "average":..., "grade":... }. Grade is A/B/C/D/F based on average.
+
+d. Use if/elif/else logic to assign grades (average >= 90, >= 80, etc.).
+
+e. Print the report sorted by descending average, formatting floats to two decimals.
+
+f. Bonus: cast CSV-style string input (e.g. "101,John Doe,85,92,78") into the student tuple.
+
+Problem 04: Event Scheduler with Conflict Detection
+An office calendar needs to add events and warn if times overlap.
+
+Lab Tasks:
+
+a. Model each event as a dictionary with keys title (str), start (HH:MM string), and end (HH:MM string).
+
+b. Convert time strings to total minutes (cast and arithmetic) for comparison.
+
+c. Write add_event(schedule, new_event) that checks against existing events for any overlap (start < other_end and end > other_start).
+
+d. If a conflict arises, return a boolean or raise an exception; otherwise append to schedule.
+
+e. Loop through input events, call add_event, and print a summary: added vs. conflicted.
+
+f. Use list comprehensions to extract all titles of events on a given hour block.
+
+Problem 05: Log File Analyzer
+A DevOps engineer needs to process a plain-text server log and summarize error frequencies.
+
+Lab Tasks:
+
+a. Read a log file where each line is like "2025-07-08 14:51:02 ERROR UserNotFound: ...". Use exception-safe file I/O.
+
+b. Parse each line into (timestamp_str, level, message) via str.split() and slicing.
+
+c. Maintain a dictionary counts = { level: int } and increment counts per log level (INFO, WARNING, ERROR).
+
+d. Build a set of unique error types extracted from message prefix (e.g. UserNotFound).
+
+e. After reading, print a table of level vs. count and list all unique errors.
+
+f. Bonus: store timestamps in an array(T) as Unix epoch ints and compute the earliest and latest log time.
+
+Problem 06: E-Commerce Coupon Engine [SKU (Stock Keeping Unit)]
+An online store wants to apply coupon codes to a shopping cart and calculate the final bill.
+
+Lab Tasks:
+
+a. Represent the cart as a list of (sku, qty, unit_price) tuples.
+
+b. Define a dict of coupons: { "SAVE10": 0.10, "FREESHIP": 0.00 } where values are discount rates.
+
+c. Write apply_coupon(cart, coupon_code) that computes subtotal, applies percentage discount, and optionally adds a flat shipping fee.
+
+d. Use boolean checks to validate coupon existence and minimum purchase requirements.
+
+e. Return a dict { "subtotal":..., "discount":..., "total":... } and print each amount with proper currency formatting (e.g., 2D).
+
+f. Loop through multiple test carts and coupon codes, print success/failure messages.
+
+Problem 07: Sensor Data Aggregator
+A factory wants to monitor temperature readings from multiple sensors and detect anomalies.
+
+Lab Tasks:
+
+a. Use the array module to store integer temperature readings from three sensors: one array(T) per sensor.
+
+b. Write rolling_average(arr, window) that returns a list of averages over the sliding window size.
+
+c. Implement detect_anomalies(avg_list, threshold) returning indices where the average exceeds the threshold.
+
+d. In main(), simulate reading new values (cast from random or user input strings), append to arrays, recompute rolling averages, and report anomalies.
+
+e. Display sensor names and anomaly timestamps in a formatted multi-column output using print() alignment.
+
+Section [B]
+From the above problem implement the task inside Django project where input will take from browser and the output will display on browser.
+
+Hints:
+
+Create a Django project name of the problem
+
+Create an app inside the project
+
+Include the app in main project
+
+Take the input from browser
+
+Show the output result as Http Response

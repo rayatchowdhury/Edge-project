@@ -1,0 +1,29 @@
+{% extends 'sensor_monitor/base.html' %}
+
+{% block content %}
+    <h1>Low Stock Alert</h1>
+    <p>Products with quantity below {{ threshold }}:</p>
+    {% if low_stock_products %}
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>SKU</th>
+                    <th>Name</th>
+                    <th>Quantity</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in low_stock_products %}
+                <tr>
+                    <td>{{ product.sku }}</td>
+                    <td>{{ product.name }}</td>
+                    <td>{{ product.qty }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No products are below the threshold of {{ threshold }}.</p>
+    {% endif %}
+    <p><a href="{% url 'inventory_list' %}">Back to Inventory List</a></p>
+{% endblock %}
