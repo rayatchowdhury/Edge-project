@@ -34,65 +34,15 @@ The **EDGE Project** is a sophisticated Django web application that showcases mo
 
 ## 🎯 **Core Applications**
 
-<table>
-<tr>
-<td width="50%">
-
-### 📚 **Online Bookstore**
-> *E-commerce solution with intelligent pricing*
-- ✅ **ISBN Validation** - 13-digit verification system
-- 💰 **Dynamic Pricing** - Automatic bulk discounts (10% for qty > 3)
-- 🧾 **Receipt Generation** - Professional order documentation
-- 📦 **Inventory Integration** - Real-time stock management
-
-### 📊 **Student Grade Analyzer** 
-> *Academic performance tracking system*
-- 📈 **Grade Calculation** - Automated A-F grading system
-- 📁 **CSV Import** - Bulk student data processing
-- 📋 **Statistical Reports** - Performance analytics and insights
-- 🎯 **Progress Tracking** - Historical grade monitoring
-
-### 🎫 **Coupon Engine**
-> *Advanced promotional management system*
-- 🔖 **Code Validation** - Secure coupon verification
-- 💸 **Discount Logic** - Flexible percentage-based pricing
-- 🛒 **Cart Integration** - Seamless checkout experience
-- 📱 **Multi-Channel** - Support for various promotion types
-
-</td>
-<td width="50%">
-
-### 📦 **Inventory Management**
-> *Smart stock control and monitoring*
-- 🏷️ **SKU-Based Tracking** - Unique product identification
-- ⚠️ **Low Stock Alerts** - Automated restock notifications
-- 📊 **Real-Time Monitoring** - Live inventory dashboards
-- 🔄 **Automated Reordering** - Intelligent restocking logic
-
-### 📅 **Event Scheduler**
-> *Intelligent calendar management with conflict detection*
-- ⏰ **Time Conflict Detection** - Automatic overlap prevention
-- 📆 **Calendar Integration** - Visual scheduling interface
-- 🔍 **Smart Filtering** - Time-based event organization
-- 📱 **Responsive Design** - Mobile-friendly scheduling
-
-### 🌡️ **Sensor Monitor**
-> *IoT data aggregation and analysis*
-- 📡 **Real-Time Data** - Live temperature monitoring
-- 📈 **Rolling Averages** - Statistical trend analysis
-- 🚨 **Anomaly Detection** - Intelligent alert system
-- 🎛️ **Multi-Sensor Support** - Scalable monitoring infrastructure
-
-### 📋 **Log Analyzer**
-> *Intelligent system monitoring and diagnostics*
-- 📄 **File Processing** - Multi-format log parsing
-- 🔍 **Error Analysis** - Frequency and pattern detection
-- 📊 **Visualization** - Clear reporting dashboards
-- 🎯 **Pattern Recognition** - Automated issue identification
-
-</td>
-</tr>
-</table>
+| Application | Description | Key Features |
+|-------------|-------------|--------------|
+| 📚 **Online Bookstore** | E-commerce solution with intelligent pricing | ✅ ISBN Validation • 💰 Dynamic Pricing • 🧾 Receipt Generation • 📦 Inventory Integration |
+| 📊 **Student Grade Analyzer** | Academic performance tracking system | 📈 Grade Calculation • 📁 CSV Import • 📋 Statistical Reports • 🎯 Progress Tracking |
+| 🎫 **Coupon Engine** | Advanced promotional management system | 🔖 Code Validation • 💸 Discount Logic • 🛒 Cart Integration • 📱 Multi-Channel Support |
+| 📦 **Inventory Management** | Smart stock control and monitoring | 🏷️ SKU-Based Tracking • ⚠️ Low Stock Alerts • 📊 Real-Time Monitoring • 🔄 Automated Reordering |
+| 📅 **Event Scheduler** | Intelligent calendar management with conflict detection | ⏰ Time Conflict Detection • 📆 Calendar Integration • 🔍 Smart Filtering • 📱 Responsive Design |
+| 🌡️ **Sensor Monitor** | IoT data aggregation and analysis | 📡 Real-Time Data • 📈 Rolling Averages • 🚨 Anomaly Detection • 🎛️ Multi-Sensor Support |
+| 📋 **Log Analyzer** | Intelligent system monitoring and diagnostics | 📄 File Processing • 🔍 Error Analysis • 📊 Visualization • 🎯 Pattern Recognition |
 
 ---
 
@@ -408,15 +358,6 @@ Found a bug? Please create an issue with:
 
 ---
 
-## 🏆 **Achievements & Recognition**
-
-- 🥇 **Best Educational Project** - MBSTU CSE Department 2025
-- 🌟 **Community Choice Award** - Django Bangladesh Community
-- 📈 **High Performance** - Sub-200ms average response time
-- 🛡️ **Security Excellence** - Zero security vulnerabilities
-
----
-
 ## 🙏 **Acknowledgments**
 
 Special thanks to:
@@ -439,7 +380,7 @@ Special thanks to:
 
 ---
 
-**Made with ❤️ by the EDGE Development Team**
+**Made with ❤️**
 
 *© 2025 EDGE Project. Licensed under MIT License.*
 
