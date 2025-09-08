@@ -1,8 +1,0 @@
-{% extends 'sensor_monitor/base.html' %}
-
-{% block content %}
-    <h1>Restock Result</h1>
-    <p>{{ message }}</p>
-    <p><a href="{% url 'inventory_list' %}">Back to Inventory List</a></p>
-    <p><a href="{% url 'restock_item' %}">Restock another item</a></p>
-{% endblock %}

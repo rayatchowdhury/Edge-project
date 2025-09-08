@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <h2>📋 Log File Analyzer</h2>
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Upload Log File</h5>
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="log_file" class="form-label">Select Log File</label>
+                        <input 
+                            class="form-control" 
+                            type="file" 
+                            id="log_file" 
+                            name="log_file" 
+                            accept=".log,.txt"
+                            required>
+                        <div class="form-text">
+                            Upload .log or .txt files for analysis
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Analyze Log File</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="mt-4">
+            <div class="alert alert-info">
+                <h5>📊 Log Analysis Features</h5>
+                <ul class="mb-0">
+                    <li>Error frequency analysis</li>
+                    <li>Log level categorization</li>
+                    <li>Unique error type extraction</li>
+                    <li>Timestamp processing</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

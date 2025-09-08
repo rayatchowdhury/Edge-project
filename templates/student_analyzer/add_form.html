@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <h2>📝 Add Student</h2>
+        <div class="card">
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="csv_input" class="form-label">Student Data (CSV Format)</label>
+                        <textarea 
+                            class="form-control" 
+                            id="csv_input" 
+                            name="csv_input" 
+                            rows="3" 
+                            placeholder="CSE2021001, John Doe, 85, 90, 88, 92"
+                            required></textarea>
+                        <div class="form-text">
+                            Format: student_id, name, score1, score2, score3, ...
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Student</button>
+                    <a href="{% url 'student_analyzer:list' %}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

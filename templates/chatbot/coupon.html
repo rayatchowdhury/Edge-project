@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <h2>🎫 Coupon Engine</h2>
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Apply Coupon Code</h5>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="cart_total" class="form-label">Cart Total ($)</label>
+                        <input 
+                            type="number" 
+                            class="form-control" 
+                            id="cart_total" 
+                            name="cart_total" 
+                            step="0.01"
+                            min="0"
+                            placeholder="99.99"
+                            required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="coupon_code" class="form-label">Coupon Code</label>
+                        <input 
+                            type="text" 
+                            class="form-control" 
+                            id="coupon_code" 
+                            name="coupon_code" 
+                            placeholder="Enter coupon code"
+                            required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Apply Coupon</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="mt-4">
+            <div class="alert alert-info">
+                <h5>🎟️ Available Coupon Codes</h5>
+                <ul class="mb-0">
+                    <li><code>SAVE10</code> - 10% discount</li>
+                    <li><code>WELCOME20</code> - 20% discount</li>
+                    <li><code>STUDENT15</code> - 15% discount</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

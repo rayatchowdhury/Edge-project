@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>📊 Student Grade Analyzer</h2>
+    <a href="{% url 'student_analyzer:add' %}" class="btn btn-primary">Add Student</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table">
+        <thead class="table-dark">
+            <tr>
+                <th>Student ID</th>
+                <th>Name</th>
+                <th>Scores</th>
+                <th>Average</th>
+                <th>Grade</th>
+                <th>Last Updated</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td><code>{{ student.student_id }}</code></td>
+                <td>{{ student.name }}</td>
+                <td>
+                    <small class="text-muted">
+                        {% for score in student.scores %}
+                            {{ score }}{% if not forloop.last %}, {% endif %}
+                        {% endfor %}
+                    </small>
+                </td>
+                <td>
+                    <span class="badge {% if student.compute_average >= 90 %}bg-success{% elif student.compute_average >= 80 %}bg-info{% elif student.compute_average >= 70 %}bg-warning{% else %}bg-danger{% endif %}">
+                        {{ student.compute_average|floatformat:1 }}
+                    </span>
+                </td>
+                <td>
+                    <span class="badge {% if student.get_grade == 'A' %}bg-success{% elif student.get_grade == 'B' %}bg-info{% elif student.get_grade == 'C' %}bg-warning{% else %}bg-danger{% endif %}">
+                        {{ student.get_grade }}
+                    </span>
+                </td>
+                <td>{{ student.updated_at|date:"M d, Y" }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="text-center text-muted">No students found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="alert alert-info">
+            <h5>📋 How to Add Students</h5>
+            <p class="mb-0">
+                Use the CSV format: <code>student_id, name, score1, score2, score3, ...</code><br>
+                Example: <code>CSE2021001, John Doe, 85, 90, 88, 92</code>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

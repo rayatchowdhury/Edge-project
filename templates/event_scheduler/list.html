@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>📅 Event Scheduler</h2>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addEventModal">
+        Add New Event
+    </button>
+</div>
+
+<div class="table-responsive">
+    <table class="table">
+        <thead class="table-dark">
+            <tr>
+                <th>Event Title</th>
+                <th>Start Time</th>
+                <th>End Time</th>
+                <th>Duration</th>
+                <th>Created</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for event in events %}
+            <tr>
+                <td>{{ event.title }}</td>
+                <td>
+                    <span class="badge bg-info">{{ event.start_time|time:"H:i" }}</span>
+                </td>
+                <td>
+                    <span class="badge bg-info">{{ event.end_time|time:"H:i" }}</span>
+                </td>
+                <td>
+                    <small class="text-muted">
+                        {% comment %}Calculate duration - simplified for display{% endcomment %}
+                        {{ event.start_time|time:"H:i" }} - {{ event.end_time|time:"H:i" }}
+                    </small>
+                </td>
+                <td>{{ event.created_at|date:"M d, Y" }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="text-center text-muted">No events scheduled</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="mt-4">
+    <div class="alert alert-info">
+        <h5>⚡ Event Scheduler Features</h5>
+        <ul class="mb-0">
+            <li>Automatic time conflict detection</li>
+            <li>Calendar scheduling</li>
+            <li>Time overlap validation</li>
+            <li>Event filtering by time blocks</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Add Event Modal (simplified) -->
+<div class="modal fade" id="addEventModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add New Event</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p class="text-muted">Event creation form would go here. For now, events are created via Django admin or shell.</p>
+                <p><strong>Admin URL:</strong> <a href="/admin/event_scheduler/event/add/" target="_blank">/admin/event_scheduler/event/add/</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

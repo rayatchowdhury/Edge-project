@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="text-center mb-5">
+    <h1 class="display-4">{{ title }}</h1>
+    <p class="lead text-muted">{{ subtitle }}</p>
+    <hr class="my-4">
+</div>
+
+<div class="row">
+    {% for problem in problems %}
+    <div class="col-lg-6 col-xl-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                    <span class="fs-1 me-3">{{ problem.icon }}</span>
+                    <div>
+                        <span class="badge bg-primary">Problem {{ problem.number }}</span>
+                        <h5 class="card-title mb-0 mt-1">{{ problem.title }}</h5>
+                    </div>
+                </div>
+                <p class="card-text text-muted">{{ problem.description }}</p>
+            </div>
+            <div class="card-footer bg-transparent">
+                <a href="{{ problem.url }}" class="btn btn-outline-primary btn-sm">
+                    Launch App →
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="alert alert-info">
+            <h5>📋 About this Project</h5>
+            <p class="mb-0">
+                This is a comprehensive Django project implementing solutions for all 7 problems 
+                from the EDGE Project Mid Term Examination. Each problem is implemented as a 
+                separate Django app with proper models, views, and templates.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

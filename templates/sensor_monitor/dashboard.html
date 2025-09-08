@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>🌡️ Sensor Monitor Dashboard</h2>
+    <div class="btn-group">
+        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addReadingModal">
+            Add Reading
+        </button>
+        <button class="btn btn-info">
+            View Analytics
+        </button>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <h5 class="card-title">Active Sensors</h5>
+                <h3 class="card-text">7</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <h5 class="card-title">Normal Range</h5>
+                <h3 class="card-text">5</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning">
+            <div class="card-body">
+                <h5 class="card-title">Warnings</h5>
+                <h3 class="card-text">1</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-danger">
+            <div class="card-body">
+                <h5 class="card-title">Alerts</h5>
+                <h3 class="card-text">1</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table">
+        <thead class="table-dark">
+            <tr>
+                <th>Sensor ID</th>
+                <th>Temperature</th>
+                <th>Status</th>
+                <th>Last Reading</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>TEMP-001</code></td>
+                <td>
+                    <span class="badge bg-success">22.5°C</span>
+                </td>
+                <td>
+                    <span class="badge bg-success">Normal</span>
+                </td>
+                <td>2 min ago</td>
+            </tr>
+            <tr>
+                <td><code>TEMP-002</code></td>
+                <td>
+                    <span class="badge bg-warning">28.3°C</span>
+                </td>
+                <td>
+                    <span class="badge bg-warning">Warning</span>
+                </td>
+                <td>1 min ago</td>
+            </tr>
+            <tr>
+                <td><code>TEMP-003</code></td>
+                <td>
+                    <span class="badge bg-danger">35.7°C</span>
+                </td>
+                <td>
+                    <span class="badge bg-danger">Alert</span>
+                </td>
+                <td>30 sec ago</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="mt-4">
+    <div class="alert alert-info">
+        <h5>🔍 Sensor Monitoring Features</h5>
+        <ul class="mb-0">
+            <li>Real-time temperature monitoring</li>
+            <li>Rolling average calculations</li>
+            <li>Anomaly detection algorithms</li>
+            <li>Multi-sensor tracking</li>
+            <li>Threshold-based alerts</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Add Reading Modal (simplified) -->
+<div class="modal fade" id="addReadingModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Add Sensor Reading</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p class="text-muted">Sensor data input form would go here. For now, readings can be added via Django admin.</p>
+                <p><strong>Admin URL:</strong> <a href="/admin/sensor_monitor/sensorreading/add/" target="_blank">/admin/sensor_monitor/sensorreading/add/</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
